@@ -1,45 +1,46 @@
 package ecoliens.model;
 public abstract class Acteur{
   private int id;
-  private string nom;
-  private string email;
-  private string mdp;
-  private string zoneGeographique;
-  public Acteur(int id, string nom,string email,string mdp,string zoneGeographique){
+  private String nom;
+  private String email;
+  private String mdp;
+  private String zoneGeographique;
+  public Acteur(int id, String nom,String email,String mdp,String zoneGeographique){
     this.id=id;
     this.nom=nom;
     this.email=email;
     this.mdp=mdp;
     this.zoneGeographique=zoneGeographique;
   }
-  public boolean Sauthentifier(string email,string motdepasse){
-    return this.email !=null && this.email.equals(email) &&this.mdp !=null && this.mdp.equals(mdp);}
+  public boolean sAuthentifier(String email,String motdepasse){
+    return this.email !=null && this.email.equals(email) &&this.mdp !=null && this.mdp.equals(motdepasse);}
 
-public abstract string getTypeProfil();
+public abstract String getTypeProfil();
 public int getId(){
   return id;}
 public void setId(int id){
   this.id=id;}
 
-public string getNom(){
+public String getNom(){
   return nom;}
 
-public void setNom(string nom){
-  return this.nom=nom;}
+public void setNom(String nom){
+   this.nom=nom;}
 
-public string getEmail(){
+public String getEmail(){
   return email;}
 
-public void setEmail(string email){
-  return this.email=email;}
+public void setEmail(String email){
+   this.email=email;}
 
-public string getMdp(){
+public String getMdp(){
   return mdp;}
 
-public void setMdp(string mdp){
+public void setMdp(String mdp){
   this.mdp=mdp;}
-public string getZoneGeographique(){
+public String getZoneGeographique(){
   return zoneGeographique;}
 
-public void setZoneGeographique(string zoneGeograohique){
-  this.zoneGeographique=zoneGeographique;}
+public void setZoneGeographique(String zoneGeographique){
+this.zoneGeographique=zoneGeographique;}
+}
