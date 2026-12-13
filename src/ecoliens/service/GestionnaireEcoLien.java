@@ -4,11 +4,12 @@ package ecoliens.service;
 import ecoliens.model.*;
 import java.util.ArrayList;
 import java.util.List;
+
 import java.time.LocalDate;
 
 public class GestionnaireEcoLien {
 
-    // Les trois listes principales
+
     private List<Acteur> acteurs;
     private List<Lot> lots;
     private List<Reservation> reservations;
@@ -34,17 +35,17 @@ public class GestionnaireEcoLien {
             return false;
         }
 
-        // RG-04 : le poids doit être positif
+
         if (lot.getPoidsValorise() <= 0) {
             return false;
         }
 
-        // RG-02 : vérifier la conformité sanitaire
+
         if (!lot.verifierConformiteSanitaire()) {
             return false;
         }
 
-        // RG-03 : un nouveau lot est disponible
+
         lot.setStatut(StatutLot.DISPONIBLE);
 
         lots.add(lot);
@@ -81,12 +82,12 @@ public class GestionnaireEcoLien {
             boolean disponible =
                     lot.getStatut() == StatutLot.DISPONIBLE;
 
-            // Vérifier la catégorie autorisée (RG-01)
+            // Vérifier la catégorie autorisée
             boolean eligible =
                     beneficiaire.estEligiblePourLot(
                             lot.getCategorie());
 
-            // Vérifier la conformité sanitaire (RG-02)
+            // Vérifier la conformité sanitaire
             boolean conforme =
                     lot.verifierConformiteSanitaire();
 
@@ -144,9 +145,10 @@ public class GestionnaireEcoLien {
         // Créer une réservation
         int idReservation = reservations.size() + 1;
 
+
+
         Reservation reservation = new Reservation(
                 idReservation,
-                LocalDate.now(),
                 beneficiaire,
                 lot
         );
