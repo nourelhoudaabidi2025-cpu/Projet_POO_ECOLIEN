@@ -13,7 +13,7 @@ public class GestionnaireEcoLien {
     private List<Lot> lots;
     private List<Reservation> reservations;
 
-    // Acteur connecté
+
     private Acteur acteurConnecte;
 
     // Constructeur
@@ -54,17 +54,16 @@ public class GestionnaireEcoLien {
         return false;
     }
 
-    // Retourner l'acteur connecté
     public Acteur getActeurConnecte() {
         return acteurConnecte;
     }
 
-    // Déconnexion
+
     public void deconnecter() {
         acteurConnecte = null;
     }
 
-    // Générer le prochain identifiant du lot
+
     public int prochainIdLot() {
 
         int max = 0;
@@ -79,7 +78,6 @@ public class GestionnaireEcoLien {
         return max + 1;
     }
 
-    // Ajouter un lot
     public void ajouterLot(Lot lot) {
 
         if (lot == null) {
@@ -88,14 +86,13 @@ public class GestionnaireEcoLien {
             );
         }
 
-        // Vérifier si le lot existe déjà
         if (rechercherLot(lot.getIdLot()) != null) {
             throw new IllegalArgumentException(
                     "Ce lot existe deja."
             );
         }
 
-        // Vérifier la conformité sanitaire
+
         if (!lot.verifierConformiteSanitaire()) {
             throw new IllegalArgumentException(
                     "Le lot n'est pas conforme sanitairement."
@@ -105,7 +102,6 @@ public class GestionnaireEcoLien {
         lots.add(lot);
     }
 
-    // Rechercher un lot par son identifiant
     public Lot rechercherLot(int idLot) {
 
         for (Lot lot : lots) {
@@ -118,7 +114,7 @@ public class GestionnaireEcoLien {
         return null;
     }
 
-    // Récupérer les lots d'un restaurant
+
     public List<Lot> getLotsDuRestaurant(
             Restaurant restaurant) {
 
@@ -138,7 +134,7 @@ public class GestionnaireEcoLien {
         return resultat;
     }
 
-    // Filtrer les lots éligibles
+
     public List<Lot> filtrerLotsEligibles(
             Beneficiaire beneficiaire) {
 
@@ -150,25 +146,24 @@ public class GestionnaireEcoLien {
 
         for (Lot lot : lots) {
 
-            // Vérifier la disponibilité
+
             boolean disponible =
                     lot.getStatut() == StatutLot.DISPONIBLE;
 
-            // Vérifier la catégorie
+
             boolean eligible =
                     beneficiaire.estEligiblePourLot(
                             lot.getCategorie()
                     );
 
-            // Vérifier la conformité sanitaire
             boolean conforme =
                     lot.verifierConformiteSanitaire();
 
-            // Vérifier la zone géographique
+
             boolean memeZone =
                     lot.estDansZone(beneficiaire);
 
-            // Vérifier toutes les conditions
+
             if (disponible && eligible && conforme
                     && memeZone
                     && lot.estEligible(beneficiaire)) {
@@ -180,7 +175,6 @@ public class GestionnaireEcoLien {
         return resultats;
     }
 
-    // Réserver un lot
     public Reservation reserverLot(
             Beneficiaire beneficiaire, int idLot) {
 
@@ -190,7 +184,7 @@ public class GestionnaireEcoLien {
             );
         }
 
-        // Rechercher le lot
+
         Lot lot = rechercherLot(idLot);
 
         if (lot == null) {
@@ -206,7 +200,7 @@ public class GestionnaireEcoLien {
             );
         }
 
-        // Vérifier l'éligibilité
+
         if (!beneficiaire.estEligiblePourLot(
                 lot.getCategorie())) {
 
@@ -222,14 +216,13 @@ public class GestionnaireEcoLien {
             );
         }
 
-        // Vérifier la zone géographique
         if (!lot.estDansZone(beneficiaire)) {
             throw new IllegalArgumentException(
                     "Le lot n'est pas dans votre zone."
             );
         }
 
-        // Vérifier les conditions d'éligibilité
+
         if (!lot.estEligible(beneficiaire)) {
             throw new IllegalArgumentException(
                     "Les conditions d'eligibilite ne sont pas respectees."
@@ -246,10 +239,10 @@ public class GestionnaireEcoLien {
         );
 
         // Valider la réservation
-        // Cette méthode appelle déjà lot.reserver()
+
         reservation.validerReservation();
 
-        // Ajouter la réservation
+
         reservations.add(reservation);
 
         return reservation;
@@ -275,7 +268,6 @@ public class GestionnaireEcoLien {
         return resultat;
     }
 
-    // Calculer l'impact écologique global
     public double calculerImpactGlobal() {
 
         double impactTotal = 0;
@@ -294,7 +286,7 @@ public class GestionnaireEcoLien {
         return impactTotal;
     }
 
-    // Calculer le poids total valorisé
+
     public double calculerPoidsTotalValorise() {
 
         double poidsTotal = 0;
@@ -313,7 +305,7 @@ public class GestionnaireEcoLien {
         return poidsTotal;
     }
 
-    // Afficher le bilan écologique
+
     public void afficherBilanEcologique() {
 
         System.out.println("===== BILAN ECOLOGIQUE =====");
@@ -331,7 +323,7 @@ public class GestionnaireEcoLien {
         System.out.println("============================");
     }
 
-    // Getters
+
     public List<Acteur> getActeurs() {
         return acteurs;
     }
