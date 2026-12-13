@@ -36,4 +36,11 @@ public class Reservation {
     public boolean isConfirmee() { return confirmee; }
     public Beneficiaire getBeneficiaire() { return beneficiaire; }
     public Lot getLot() { return lot; }
+
+    @Override
+    public String toString() {
+        return "Reservation #" + idReservation + " (" + dateReservation + ") - " + lot
+                + (confirmee ? " [confirmee]" : " [en attente]");
+    }
 }
+
