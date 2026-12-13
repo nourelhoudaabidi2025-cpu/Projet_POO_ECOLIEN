@@ -3,7 +3,7 @@ public class AssociationAnimale extends Beneficiaire{
   private String numeroAgrement;
   private int capaciteAnimaux;
  public AssociationAnimale(int id, String nom,String email,String mdp,String zoneGeographique,String numeroAgrement,int capaciteAnimaux){
-   super(id,nom,email,mdp,zoneGeographique);
+   super(id,nom,email,motDePasse,zoneGeographique);
    this.numeroAgrement=numeroAgrement;
    this.capaciteAnimaux=capaciteAnimaux;}
 
