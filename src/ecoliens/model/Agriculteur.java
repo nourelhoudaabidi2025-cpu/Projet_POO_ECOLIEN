@@ -3,7 +3,7 @@ public class Agriculteur extends Beneficiaire {
     private String typeCulture;
     private double superficieHectares;
    public Agriculteur(int id, String nom, String email, String mdp, String zoneGeographique,String typeCulture, double superficieHectares) {
-        super(id, nom, email, mdp, zoneGeographique);
+        super(id, nom, email, motDePasse, zoneGeographique);
         this.typeCulture = typeCulture;
         this.superficieHectares = superficieHectares;}
 
