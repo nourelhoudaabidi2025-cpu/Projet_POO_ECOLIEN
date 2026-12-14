@@ -1,0 +1,233 @@
+/* Feuille de style ECOLIEN : palette verte et beige, cartes blanches, boutons arrondis. */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1f2a24;
+}
+
+.page {
+    -fx-background-color: #f4f1ec;
+    -fx-padding: 0 0 16 0;
+}
+
+/* ---------- Bandeau d'en-tête ---------- */
+.entete {
+    -fx-background-color: #1f5c3a;
+    -fx-padding: 16 24 16 24;
+}
+.entete-titre {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.entete-sous {
+    -fx-text-fill: #cfe5d7;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Titres ---------- */
+.titre {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f5c3a;
+}
+.sous-titre {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f5c3a;
+}
+
+/* ---------- Cartes ---------- */
+.carte {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(31, 92, 58, 0.10), 14, 0.2, 0, 3);
+}
+
+/* ---------- Tuiles de statistiques ---------- */
+.stat {
+    -fx-background-radius: 12;
+    -fx-padding: 14 18 14 18;
+}
+.stat-valeur {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.stat-libelle {
+    -fx-font-size: 12px;
+}
+.stat.vert {
+    -fx-background-color: #1f5c3a;
+}
+.stat.vert .stat-valeur {
+    -fx-text-fill: white;
+}
+.stat.vert .stat-libelle {
+    -fx-text-fill: #d6eadd;
+}
+.stat.clair {
+    -fx-background-color: #e3efe7;
+}
+.stat.clair .stat-valeur {
+    -fx-text-fill: #1f5c3a;
+}
+.stat.clair .stat-libelle {
+    -fx-text-fill: #4b5b52;
+}
+.stat.beige {
+    -fx-background-color: #f3e7d3;
+}
+.stat.beige .stat-valeur {
+    -fx-text-fill: #7a4b12;
+}
+.stat.beige .stat-libelle {
+    -fx-text-fill: #6b5a43;
+}
+
+/* ---------- Boutons ---------- */
+.bouton-primaire {
+    -fx-background-color: #1f5c3a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+.bouton-primaire:hover {
+    -fx-background-color: #184a2f;
+}
+.bouton-secondaire {
+    -fx-background-color: #e7e1d7;
+    -fx-text-fill: #2b2b2b;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+.bouton-secondaire:hover {
+    -fx-background-color: #ddd5c8;
+}
+.bouton-toggle {
+    -fx-background-color: #e7e1d7;
+    -fx-text-fill: #2b2b2b;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-cursor: hand;
+}
+.bouton-toggle:selected {
+    -fx-background-color: #1f5c3a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.bouton-demo {
+    -fx-background-color: #eef5f0;
+    -fx-text-fill: #1f5c3a;
+    -fx-background-radius: 14;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+.bouton-demo:hover {
+    -fx-background-color: #dcebe1;
+}
+
+/* ---------- Champs de saisie ---------- */
+.text-field, .password-field {
+    -fx-background-color: #fbfbf9;
+    -fx-background-radius: 8;
+    -fx-border-color: #cfd8d2;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 8 10 8 10;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #1f5c3a;
+}
+
+/* ---------- Messages ---------- */
+.message-ok {
+    -fx-text-fill: #1f5c3a;
+    -fx-font-weight: bold;
+}
+.message-erreur {
+    -fx-text-fill: #b3261e;
+    -fx-font-weight: bold;
+}
+.aide-texte {
+    -fx-text-fill: #6b756f;
+    -fx-font-size: 11px;
+}
+.libelle-champ {
+    -fx-text-fill: #4b5b52;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Checklist sanitaire ---------- */
+.checklist-box {
+    -fx-background-color: #f4f8f5;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+.check-box {
+    -fx-text-fill: #2b3a31;
+}
+
+/* ---------- Listes de lots ---------- */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+.list-view .list-cell {
+    -fx-background-color: #fbfbf9;
+    -fx-padding: 9 12 9 12;
+    -fx-background-insets: 0 0 3 0;
+}
+.list-view .list-cell:filled:hover {
+    -fx-background-color: #eef5f0;
+}
+.list-view .list-cell:filled:selected {
+    -fx-background-color: #d4eadb;
+}
+.lot-titre {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1f2a24;
+}
+.lot-detail {
+    -fx-text-fill: #6b756f;
+    -fx-font-size: 11px;
+}
+
+/* ---------- Connexion ---------- */
+.connexion-gauche {
+    -fx-background-color: linear-gradient(to bottom right, #1f5c3a, #3b8a5c);
+    -fx-padding: 48;
+}
+.marque {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.accroche {
+    -fx-font-size: 15px;
+    -fx-text-fill: #e4f2e9;
+    -fx-wrap-text: true;
+}
+.puce {
+    -fx-font-size: 13px;
+    -fx-text-fill: white;
+}
+.connexion-droite {
+    -fx-background-color: #f4f1ec;
+    -fx-padding: 40;
+}
+.carte-connexion {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 32;
+    -fx-effect: dropshadow(gaussian, rgba(31, 92, 58, 0.12), 18, 0.2, 0, 4);
+}
