@@ -5,7 +5,7 @@ import ecoliens.interfaces.Impactable;
 
 /**
  * Un lot (invendu alimentaire ou biodéchet) publié par un restaurant.
- * Implémente deux interfaces : Collectable et Impactable.
+ * Réalise deux interfaces : Collectable et Impactable.
  */
 public class Lot implements Collectable, Impactable {
 
@@ -17,27 +17,43 @@ public class Lot implements Collectable, Impactable {
     private CategorieLot categorie;
     private StatutLot statut;
     private boolean conforme;
+    private Restaurant restaurant; // association "publie" (1 restaurant -> 0..* lots)
 
-    public Lot(int idLot, String description, double poidsKg,
-               CategorieLot categorie, boolean conforme) {
-        this.idLot = idLot;
-        this.description = description;
-        setPoidsKg(poidsKg);              // RG-04 : vérification du poids
-        this.categorie = categorie;
-        this.conforme = conforme;
-        this.statut = StatutLot.DISPONIBLE; // statut initial
+    public Lot(int idLot, String description, double poidsKg, CategorieLot categorie, boolean conforme) {
+        this(idLot, description, poidsKg, categorie, conforme, null);
     }
 
+    public Lot(int idLot, String description, double poidsKg, CategorieLot categorie,
+               boolean conforme, Restaurant restaurant) {
+        this.idLot = idLot;
+        this.description = description;
+        this.statut = StatutLot.DISPONIBLE;   // RG-03 : statut initial
+        setPoidsKg(poidsKg);                  // RG-04 : poids > 0
+        this.categorie = categorie;
+        this.conforme = conforme;
+        this.restaurant = restaurant;
+    }
+
+    /** RG-02 : le lot n'est accepté que si la checklist de tri est validée. */
     public boolean validerTriSanitaire() {
         return conforme;
     }
+
+    /** RG-01 : éligibilité selon la catégorie (polymorphisme via Beneficiaire). */
     @Override
     public boolean estEligible(Acteur a) {
         if (a instanceof Beneficiaire) {
-            Beneficiaire b = (Beneficiaire) a;
-            return b.estEligiblePourLot(categorie);
+            return ((Beneficiaire) a).estEligiblePourLot(categorie);
         }
         return false; // un restaurant n'est pas bénéficiaire
+    }
+
+    /** BF-04 : le lot doit se trouver dans la zone géographique du bénéficiaire. */
+    public boolean estDansZone(Beneficiaire b) {
+        if (restaurant == null || restaurant.getZoneGeographique() == null) {
+            return true; // zone inconnue : pas de restriction
+        }
+        return restaurant.getZoneGeographique().equalsIgnoreCase(b.getZoneGeographique());
     }
 
     @Override
@@ -50,7 +66,7 @@ public class Lot implements Collectable, Impactable {
         return poidsKg * FACTEUR_CO2;
     }
 
-    /** RG-05 : seul le poids des lots réservés ou collectés est "valorisé". */
+    /** RG-05 : seul le poids des lots réservés ou collectés est « valorisé ». */
     @Override
     public double getPoidsValorise() {
         if (statut == StatutLot.RESERVE || statut == StatutLot.COLLECTE) {
@@ -59,7 +75,7 @@ public class Lot implements Collectable, Impactable {
         return 0;
     }
 
-    
+    /** RG-03 : DISPONIBLE -> RESERVE (irréversible). */
     public void reserver() {
         if (statut != StatutLot.DISPONIBLE) {
             throw new IllegalStateException("Lot " + idLot + " deja reserve ou collecte.");
@@ -67,7 +83,15 @@ public class Lot implements Collectable, Impactable {
         statut = StatutLot.RESERVE;
     }
 
-    //  Getters/setters 
+    /** Cycle de vie : RESERVE -> COLLECTE. */
+    public void collecter() {
+        if (statut != StatutLot.RESERVE) {
+            throw new IllegalStateException("Seul un lot reserve peut etre marque comme collecte.");
+        }
+        statut = StatutLot.COLLECTE;
+    }
+
+    // Getters / setters
 
     public int getIdLot() { return idLot; }
 
@@ -75,7 +99,12 @@ public class Lot implements Collectable, Impactable {
     public void setDescription(String description) { this.description = description; }
 
     public double getPoidsKg() { return poidsKg; }
+
+    /** RG-04 : poids strictement positif et non modifiable après réservation. */
     public void setPoidsKg(double poidsKg) {
+        if (statut != StatutLot.DISPONIBLE) {
+            throw new IllegalStateException("Le poids ne peut plus etre modifie apres reservation (RG-04).");
+        }
         if (poidsKg <= 0) {
             throw new IllegalArgumentException("Le poids doit etre superieur a 0 (RG-04).");
         }
@@ -85,14 +114,20 @@ public class Lot implements Collectable, Impactable {
     public CategorieLot getCategorie() { return categorie; }
 
     public StatutLot getStatut() { return statut; }
-    public void setStatut(StatutLot statut) { this.statut = statut; }
 
     public boolean isConforme() { return conforme; }
     public void setConforme(boolean conforme) { this.conforme = conforme; }
 
+    public Restaurant getRestaurant() { return restaurant; }
+    void setRestaurant(Restaurant restaurant) { this.restaurant = restaurant; }
+
     @Override
     public String toString() {
-        return "Lot #" + idLot + " - " + description + " (" + poidsKg + " kg, "
-                + categorie + ", " + statut + ")";
+        String origine = (restaurant != null)
+                ? " | " + restaurant.getNom() + " (" + restaurant.getZoneGeographique() + ")" : "";
+        return "Lot #" + idLot + " - " + description + " | " + poidsKg + " kg | "
+                + categorie + " | " + statut + origine;
     }
 }
+
+  
