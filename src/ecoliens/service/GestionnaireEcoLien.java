@@ -1,8 +1,7 @@
-
 package ecoliens.service;
 
-import ecoliens.model.*;
 import ecoliens.interfaces.Impactable;
+import ecoliens.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +11,6 @@ public class GestionnaireEcoLien {
     private List<Acteur> acteurs;
     private List<Lot> lots;
     private List<Reservation> reservations;
-
 
     private Acteur acteurConnecte;
 
@@ -36,7 +34,7 @@ public class GestionnaireEcoLien {
         acteurs.add(acteur);
     }
 
-    // Authentification
+    // Authentification (BF-01)
     public boolean sAuthentifier(String email, String mdp) {
 
         if (email == null || mdp == null) {
@@ -58,11 +56,9 @@ public class GestionnaireEcoLien {
         return acteurConnecte;
     }
 
-
     public void deconnecter() {
         acteurConnecte = null;
     }
-
 
     public int prochainIdLot() {
 
@@ -78,6 +74,7 @@ public class GestionnaireEcoLien {
         return max + 1;
     }
 
+    // RG-02 : un lot non conforme est rejete
     public void ajouterLot(Lot lot) {
 
         if (lot == null) {
@@ -91,7 +88,6 @@ public class GestionnaireEcoLien {
                     "Ce lot existe deja."
             );
         }
-
 
         if (!lot.verifierConformiteSanitaire()) {
             throw new IllegalArgumentException(
@@ -114,9 +110,7 @@ public class GestionnaireEcoLien {
         return null;
     }
 
-
-    public List<Lot> getLotsDuRestaurant(
-            Restaurant restaurant) {
+    public List<Lot> getLotsDuRestaurant(Restaurant restaurant) {
 
         List<Lot> resultat = new ArrayList<>();
 
@@ -134,9 +128,8 @@ public class GestionnaireEcoLien {
         return resultat;
     }
 
-
-    public List<Lot> filtrerLotsEligibles(
-            Beneficiaire beneficiaire) {
+    // BF-04 : lots DISPONIBLES, conformes, de la bonne categorie (RG-01) et de la meme zone
+    public List<Lot> filtrerLotsEligibles(Beneficiaire beneficiaire) {
 
         List<Lot> resultats = new ArrayList<>();
 
@@ -146,28 +139,12 @@ public class GestionnaireEcoLien {
 
         for (Lot lot : lots) {
 
+            boolean disponible = lot.getStatut() == StatutLot.DISPONIBLE;
+            boolean conforme = lot.verifierConformiteSanitaire();
+            boolean eligible = lot.estEligible(beneficiaire);
+            boolean memeZone = lot.estDansZone(beneficiaire);
 
-            boolean disponible =
-                    lot.getStatut() == StatutLot.DISPONIBLE;
-
-
-            boolean eligible =
-                    beneficiaire.estEligiblePourLot(
-                            lot.getCategorie()
-                    );
-
-            boolean conforme =
-                    lot.verifierConformiteSanitaire();
-
-
-            boolean memeZone =
-                    lot.estDansZone(beneficiaire);
-
-
-            if (disponible && eligible && conforme
-                    && memeZone
-                    && lot.estEligible(beneficiaire)) {
-
+            if (disponible && conforme && eligible && memeZone) {
                 resultats.add(lot);
             }
         }
@@ -175,15 +152,16 @@ public class GestionnaireEcoLien {
         return resultats;
     }
 
-    public Reservation reserverLot(
-            Beneficiaire beneficiaire, int idLot) {
+    // BF-05 : reservation d'un lot
+    // IllegalArgumentException : donnees invalides (beneficiaire null, lot introuvable)
+    // IllegalStateException    : reservation impossible (indisponible, non eligible, hors zone...)
+    public Reservation reserverLot(Beneficiaire beneficiaire, int idLot) {
 
         if (beneficiaire == null) {
             throw new IllegalArgumentException(
                     "Le beneficiaire est obligatoire."
             );
         }
-
 
         Lot lot = rechercherLot(idLot);
 
@@ -193,43 +171,35 @@ public class GestionnaireEcoLien {
             );
         }
 
-        // Vérifier la disponibilité
+        // RG-03 : disponibilite
         if (lot.getStatut() != StatutLot.DISPONIBLE) {
             throw new IllegalStateException(
                     "Ce lot n'est pas disponible."
             );
         }
 
-
-        if (!beneficiaire.estEligiblePourLot(
-                lot.getCategorie())) {
-
-            throw new IllegalArgumentException(
+        // RG-01 : categorie autorisee pour ce profil
+        if (!beneficiaire.estEligiblePourLot(lot.getCategorie())) {
+            throw new IllegalStateException(
                     "Beneficiaire non eligible pour cette categorie."
             );
         }
 
-        // Vérifier la conformité sanitaire
+        // RG-02 : conformite sanitaire
         if (!lot.verifierConformiteSanitaire()) {
-            throw new IllegalArgumentException(
+            throw new IllegalStateException(
                     "Le lot n'est pas conforme sanitairement."
             );
         }
 
+        // BF-04 : zone geographique
         if (!lot.estDansZone(beneficiaire)) {
-            throw new IllegalArgumentException(
+            throw new IllegalStateException(
                     "Le lot n'est pas dans votre zone."
             );
         }
 
-
-        if (!lot.estEligible(beneficiaire)) {
-            throw new IllegalArgumentException(
-                    "Les conditions d'eligibilite ne sont pas respectees."
-            );
-        }
-
-        // Créer une réservation
+        // Creation puis validation de la reservation
         int idReservation = reservations.size() + 1;
 
         Reservation reservation = new Reservation(
@@ -238,19 +208,15 @@ public class GestionnaireEcoLien {
                 lot
         );
 
-        // Valider la réservation
-
-        reservation.validerReservation();
-
+        reservation.validerReservation(); // lot : DISPONIBLE -> RESERVE
 
         reservations.add(reservation);
 
         return reservation;
     }
 
-    // Récupérer les réservations d'un bénéficiaire
-    public List<Reservation> getReservationsDe(
-            Beneficiaire beneficiaire) {
+    // Reservations d'un beneficiaire
+    public List<Reservation> getReservationsDe(Beneficiaire beneficiaire) {
 
         List<Reservation> resultat = new ArrayList<>();
 
@@ -268,6 +234,7 @@ public class GestionnaireEcoLien {
         return resultat;
     }
 
+    // RG-05 : seuls les lots RESERVE ou COLLECTE comptent
     public double calculerImpactGlobal() {
 
         double impactTotal = 0;
@@ -277,7 +244,7 @@ public class GestionnaireEcoLien {
             if (lot.getStatut() == StatutLot.RESERVE
                     || lot.getStatut() == StatutLot.COLLECTE) {
 
-                Impactable impactable = (Impactable) lot;
+                Impactable impactable = lot;
 
                 impactTotal += impactable.calculerImpactCO2();
             }
@@ -285,7 +252,6 @@ public class GestionnaireEcoLien {
 
         return impactTotal;
     }
-
 
     public double calculerPoidsTotalValorise() {
 
@@ -296,7 +262,7 @@ public class GestionnaireEcoLien {
             if (lot.getStatut() == StatutLot.RESERVE
                     || lot.getStatut() == StatutLot.COLLECTE) {
 
-                Impactable impactable = (Impactable) lot;
+                Impactable impactable = lot;
 
                 poidsTotal += impactable.getPoidsValorise();
             }
@@ -304,7 +270,6 @@ public class GestionnaireEcoLien {
 
         return poidsTotal;
     }
-
 
     public void afficherBilanEcologique() {
 
@@ -323,7 +288,6 @@ public class GestionnaireEcoLien {
         System.out.println("============================");
     }
 
-
     public List<Acteur> getActeurs() {
         return acteurs;
     }
@@ -336,3 +300,10 @@ public class GestionnaireEcoLien {
         return reservations;
     }
 }
+
+     
+
+       
+
+   
+           
